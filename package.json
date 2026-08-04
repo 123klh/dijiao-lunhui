@@ -1,13 +1,14 @@
 {
   "name": "dijiao-lunhui",
   "version": "1.0.0",
-  "description": "纯 Canvas 2D 绘制的 Isaac-like Roguelike 地窖冒险",
+  "description": "纯 Canvas 2D 绘制的浏览器地牢动作游戏，支持中文和英文",
   "main": "index.js",
   "directories": {
     "test": "test"
   },
   "scripts": {
     "test": "node test/smoke.js",
+    "test:language": "node test/language.js",
     "test:desktop": "node test/playtest.js",
     "test:mobile": "node test/mobile.js"
   },

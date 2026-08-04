@@ -15,7 +15,7 @@ if (!URL) { console.error('用法: node test/livecheck.js <url>'); process.exit(
 
   const resp = await page.goto(URL, { waitUntil: 'networkidle', timeout: 60000 });
   console.log('HTTP 状态      :', resp.status());
-  console.log('最终 URL       :', page.url().replace(/eo_token=[^&]+/, 'eo_token=***'));
+  console.log('最终 URL       :', page.url().replace(/[?#].*/, '?<redacted>'));
   await page.waitForTimeout(1500);
 
   // 19 个模块必须全部从 CDN 加载成功

@@ -4,7 +4,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  const P = window.PAL, A = window.Art, It = window.Items;
+  const P = window.PAL, A = window.Art, It = window.Items, L = window.I18n;
   const E = A.ell, B = A.blob;
 
   /* --------------------- DOM 引用 --------------------- */
@@ -120,7 +120,7 @@
       g.strokeStyle = P.ink2; g.lineWidth = 2;
       g.strokeRect(x0 - 14, y0 - 24, gw + 28, gh + 38);
       g.fillStyle = P.uiWarm; g.font = '9px monospace'; g.textAlign = 'center';
-      g.fillText(fl.name + '  ·  ' + fl.count() + ' 房间', x0 + gw / 2, y0 - 10);
+      g.fillText(L.value(fl.name) + '  ·  ' + fl.count() + ' ' + L.text('hud.rooms'), x0 + gw / 2, y0 - 10);
     } else {
       g.globalAlpha = .78;
       g.fillStyle = 'rgba(8,6,5,.6)';
@@ -205,7 +205,7 @@
     g.strokeStyle = P.ink; g.lineWidth = 1.4;
     g.strokeRect(x - .5, y - .5, w + 1, h + 1);
     g.fillStyle = P.uiWarm; g.font = '7px monospace'; g.textAlign = 'center';
-    g.fillText(boss.title || boss.name, 320, y - 5);
+    g.fillText(L.value(boss.title || boss.name), 320, y - 5);
     g.restore();
   }
 
@@ -218,10 +218,13 @@
     g.textAlign = 'center';
     g.fillStyle = P.uiWarm;
     g.font = 'bold 16px monospace';
-    g.fillText(S.labelName || game.floor.name, 320, 176);
+    g.fillText(L.value(S.labelName || game.floor.name), 320, 176);
     g.font = '8px monospace';
     g.globalAlpha *= .8;
-    g.fillText('第 ' + (game.floorIndex + 1) + ' 层 · ' + game.floor.count() + ' 个房间', 320, 190);
+    const floorText = L.language === 'en'
+      ? L.text('hud.floor') + ' ' + (game.floorIndex + 1) + ' · ' + game.floor.count() + ' ' + L.text('hud.rooms')
+      : '第 ' + (game.floorIndex + 1) + ' 层 · ' + game.floor.count() + ' 个房间';
+    g.fillText(floorText, 320, 190);
     g.restore();
   }
 
@@ -238,7 +241,7 @@
     g.textAlign = 'center';
     g.fillStyle = P.bloodHi;
     g.font = 'bold 15px monospace';
-    g.fillText(S.bossName, 320, 170);
+    g.fillText(L.value(S.bossName), 320, 170);
     g.fillStyle = P.uiWarm;
     g.font = '7px monospace';
     g.globalAlpha *= .7;
@@ -255,11 +258,11 @@
     g.textAlign = 'center';
     g.fillStyle = P.goldHi;
     g.font = 'bold 11px monospace';
-    g.fillText('B O S S   已 倒 下', 320, 132);
+    g.fillText(L.text('hud.bossDown'), 320, 132);
     g.font = '7px monospace';
     g.globalAlpha *= .8;
     g.fillStyle = P.uiWarm;
-    g.fillText('踏入活板门，继续下降', 320, 144);
+    g.fillText(L.text('hud.descend'), 320, 144);
     g.restore();
   }
 
@@ -293,7 +296,7 @@
       g.save();
       g.globalAlpha = U.clamp(S.hintT, 0, 1) * .9;
       g.fillStyle = P.uiWarm; g.font = '8px monospace'; g.textAlign = 'center';
-      g.fillText(S.hintText, 320, 44);
+      g.fillText(L.value(S.hintText), 320, 44);
       g.restore();
     }
     // 房间未清空时，门口画一个"锁着"的暗示
@@ -303,7 +306,7 @@
       g.globalAlpha = .5 + Math.sin(r.t * 4) * .12;
       g.fillStyle = P.bloodHi;
       g.font = '7px monospace'; g.textAlign = 'center';
-      g.fillText('房 间 未 清 空', 320, 344);
+      g.fillText(L.text('hud.roomLocked'), 320, 344);
       g.restore();
     }
   }
@@ -319,16 +322,16 @@
     set('shotSpeed', U.fmt2(st.shotSpeed));
     set('luck', (st.luck > 0 ? '+' : '') + st.luck);
     if (dom.spItems) {
-      if (!p.items.length) dom.spItems.textContent = '尚无道具';
-      else dom.spItems.textContent = p.items.map(i => i.name).join(' · ');
+      if (!p.items.length) dom.spItems.textContent = L.text('no.items');
+      else dom.spItems.textContent = p.items.map(i => L.value(i.name)).join(' · ');
     }
   }
 
   /* --------------------- 事件型 UI --------------------- */
   function pickupBanner(item) {
     if (!dom.banner) return;
-    dom.bannerName.textContent = item.name;
-    dom.bannerDesc.textContent = item.desc;
+    dom.bannerName.textContent = L.value(item.name);
+    dom.bannerDesc.textContent = L.value(item.desc);
     dom.banner.classList.remove('hidden');
     S.bannerT = 2.6;
   }
@@ -343,6 +346,17 @@
   function bossIntro(boss) { S.bossName = boss.title || boss.name; S.bossT = 1.5; }
   function bossDown() { S.clearT = 1.8; }
   function hint(text) { S.hintText = text; S.hintT = 1.6; }
+
+  window.addEventListener('languagechange', () => {
+    const game = window.__game && window.__game._g;
+    if (!game || !game.player) return;
+    syncStats(game.player);
+    if (S.bannerT > 0 && game.lastPicked) {
+      dom.bannerName.textContent = L.value(game.lastPicked.name);
+      dom.bannerDesc.textContent = L.value(game.lastPicked.desc);
+    }
+    if (game.state === 'dead' || game.state === 'win') fillResults(game.state, game);
+  });
 
   /** 每帧推进 HUD 自己的计时器 */
   function tick(dt) {
@@ -365,7 +379,7 @@
       const el = root.querySelector(`b[data-res="${k}"]`);
       if (el) el.textContent = v;
     };
-    set('depth', game.floor ? game.floor.name : '—');
+    set('depth', game.floor ? L.value(game.floor.name) : '—');
     set('kills', p.kills);
     set('items', p.items.length);
     set('time', U.mmss(game.time));
@@ -379,13 +393,13 @@
       if (!p.items.length) {
         const em = document.createElement('span');
         em.className = 'strip-empty';
-        em.textContent = '这一趟什么也没捡到';
+        em.textContent = L.text('no.items.collected');
         strip.appendChild(em);
       } else {
         p.items.forEach(it => {
           const c = document.createElement('canvas');
           c.width = 26; c.height = 26;
-          c.title = it.name + ' — ' + it.desc;
+          c.title = L.value(it.name) + ' — ' + L.value(it.desc);
           const cg = c.getContext('2d');
           cg.imageSmoothingEnabled = false;
           cg.save(); cg.translate(13, 13); cg.scale(1.15, 1.15);
@@ -395,7 +409,7 @@
       }
     }
     const killer = root.querySelector('[data-res="killer"]');
-    if (killer) killer.textContent = game.killer ? '被「' + game.killer + '」终结' : '';
+    if (killer) killer.textContent = game.killer ? L.format('killed.by', { name: L.value(game.killer) }) : '';
 
     drawPortrait(root.querySelector('canvas.portrait'), game, kind !== 'win');
   }

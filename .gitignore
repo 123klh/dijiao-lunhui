@@ -7,3 +7,6 @@
 node_modules/
 playwright-report/
 test-results/
+
+# Local release archive
+dijiao-lunhui-itch.zip

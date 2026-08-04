@@ -4,7 +4,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  const P = window.PAL, A = window.Art, It = window.Items;
+  const P = window.PAL, A = window.Art, It = window.Items, L = window.I18n;
   const E = A.ell, B = A.blob;
 
   /* ---------------------- 掉落物 ---------------------- */
@@ -44,13 +44,13 @@
           if (p.hearts >= p.maxHearts * 2) return false;
           p.heal(1); Sfx.heal(); g.fx.float(this.x, this.y - 8, '+½', P.heartHi); return true;
         case 'soul':
-          p.soul += 2; Sfx.heal(); g.fx.float(this.x, this.y - 8, '+魂', P.soulHi); return true;
+          p.soul += 2; Sfx.heal(); g.fx.float(this.x, this.y - 8, '+' + L.value('魂'), P.soulHi); return true;
         case 'coin':
           p.coins++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, '¢', P.goldHi); return true;
         case 'key':
-          p.keys++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, '钥匙', P.goldHi); return true;
+          p.keys++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, L.value('钥匙'), P.goldHi); return true;
         case 'bomb':
-          p.bombs++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, '炸弹', P.uiWarm); return true;
+          p.bombs++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, L.value('炸弹'), P.uiWarm); return true;
       }
       return false;
     }
@@ -121,7 +121,7 @@
       if (near && U.dist(this.x, this.y, g.player.x, g.player.y) < 13) {
         if (this.price > 0) {
           if (g.player.coins >= this.price) { g.player.coins -= this.price; this.grab(g); }
-          else if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, '钱不够', P.gold); Sfx.ui(); }
+          else if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, L.value('钱不够'), P.gold); Sfx.ui(); }
         } else this.grab(g);
       } else this.warned = false;
     }
@@ -165,7 +165,7 @@
       if (this.prompt > .1) {
         g.save(); g.globalAlpha = this.prompt;
         g.fillStyle = P.uiWarm; g.font = '7px monospace'; g.textAlign = 'center';
-        g.fillText(this.item.name, this.x, this.y - 28);
+        g.fillText(L.value(this.item.name), this.x, this.y - 28);
         g.restore();
       }
     }
@@ -190,7 +190,7 @@
       this.prompt = U.approach(this.prompt, d < 24 ? 1 : 0, dt * 6);
       if (d < 15) {
         if (this.locked && g.player.keys <= 0) {
-          if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, '需要钥匙', P.gold); Sfx.ui(); }
+          if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, L.value('需要钥匙'), P.gold); Sfx.ui(); }
           return;
         }
         if (this.locked) g.player.keys--;

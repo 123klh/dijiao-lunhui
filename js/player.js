@@ -103,7 +103,7 @@
       this.iframe = 1.05;
       this.flash = .3;
       this.hurtCount++;
-      if (this.fl.lust) { this.st.damage += .8; g.fx.float(this.x, this.y - 20, '伤害+', P.bloodHi); }
+      if (this.fl.lust) { this.st.damage += .8; g.fx.float(this.x, this.y - 20, window.I18n.value('伤害+'), P.bloodHi); }
       if (ang != null) {
         this.vx += Math.cos(ang) * 132;
         this.vy += Math.sin(ang) * 132;

@@ -10,6 +10,7 @@
 <body>
 <div id="stage">
   <canvas id="game" width="640" height="360"></canvas>
+  <button id="languageToggle" class="language-toggle" type="button" aria-label="切换到英文">EN</button>
 
   <!-- 拾取道具横幅 -->
   <div id="pickupBanner" class="banner hidden">
@@ -19,96 +20,95 @@
 
   <!-- 属性面板 -->
   <div id="statsPanel" class="stats-panel hidden">
-    <div class="sp-title">属 性</div>
-    <div class="sp-row"><span>速度</span><b data-stat="speed">1.00</b></div>
-    <div class="sp-row"><span>射速</span><b data-stat="tears">2.73</b></div>
-    <div class="sp-row"><span>攻击</span><b data-stat="damage">3.50</b></div>
-    <div class="sp-row"><span>射程</span><b data-stat="range">6.50</b></div>
-    <div class="sp-row"><span>弹速</span><b data-stat="shotSpeed">1.00</b></div>
-    <div class="sp-row"><span>幸运</span><b data-stat="luck">0</b></div>
+    <div class="sp-title" data-i18n="stats.title">属 性</div>
+    <div class="sp-row"><span data-i18n="stat.speed">速度</span><b data-stat="speed">1.00</b></div>
+    <div class="sp-row"><span data-i18n="stat.tears">射速</span><b data-stat="tears">2.73</b></div>
+    <div class="sp-row"><span data-i18n="stat.damage">攻击</span><b data-stat="damage">3.50</b></div>
+    <div class="sp-row"><span data-i18n="stat.range">射程</span><b data-stat="range">6.50</b></div>
+    <div class="sp-row"><span data-i18n="stat.shotSpeed">弹速</span><b data-stat="shotSpeed">1.00</b></div>
+    <div class="sp-row"><span data-i18n="stat.luck">幸运</span><b data-stat="luck">0</b></div>
     <div class="sp-items"></div>
   </div>
 
   <!-- 开始界面 -->
   <div id="screenTitle" class="screen">
     <div class="logo">
-      <span class="logo-l1">地 窖</span>
-      <span class="logo-l2">轮 回</span>
-      <span class="logo-sub">— an isaac-like roguelike —</span>
+      <span class="logo-l1" data-i18n="logo.line1">地 窖</span>
+      <span class="logo-l2" data-i18n="logo.line2">轮 回</span>
+      <span class="logo-sub" data-i18n="logo.sub">— an original roguelike —</span>
     </div>
     <div class="menu">
-      <button class="btn btn-primary" data-act="start">开 始 下 降</button>
-      <button class="btn" data-act="help">操 作 说 明</button>
+      <button class="btn btn-primary" data-act="start" data-i18n="title.start">开 始 下 降</button>
+      <button class="btn" data-act="help" data-i18n="title.help">操 作 说 明</button>
     </div>
-    <div class="hint">纯代码绘制 · Canvas 2D · 无外部素材</div>
+    <div class="hint" data-i18n="title.hint">纯代码绘制 · Canvas 2D · 无外部素材</div>
   </div>
 
   <!-- 操作说明 -->
   <div id="screenHelp" class="screen hidden">
-    <h2>操 作 说 明</h2>
+    <h2 data-i18n="help.title">操 作 说 明</h2>
     <div class="help-grid">
-      <div class="hk">W A S D</div><div class="hv">移动</div>
-      <div class="hk">↑ ↓ ← →</div><div class="hv">向四个方向射出眼泪</div>
-      <div class="hk">E</div><div class="hv">使用 / 与基座交互</div>
-      <div class="hk">TAB</div><div class="hv">查看属性面板</div>
-      <div class="hk">M</div><div class="hv">开关地图</div>
-      <div class="hk">P / ESC</div><div class="hv">暂停</div>
-      <div class="hk">R</div><div class="hv">死亡后重开</div>
+      <div class="hk">W A S D</div><div class="hv" data-i18n="help.move">移动</div>
+      <div class="hk">↑ ↓ ← →</div><div class="hv" data-i18n="help.shoot">向四个方向射出眼泪</div>
+      <div class="hk">E</div><div class="hv" data-i18n="help.use">使用 / 与基座交互</div>
+      <div class="hk">TAB</div><div class="hv" data-i18n="help.stats">查看属性面板</div>
+      <div class="hk">M</div><div class="hv" data-i18n="help.map">开关地图</div>
+      <div class="hk">P / ESC</div><div class="hv" data-i18n="help.pause">暂停</div>
+      <div class="hk">R</div><div class="hv" data-i18n="help.restart">死亡后重开</div>
     </div>
-    <p class="help-note">移动端：左侧虚拟摇杆移动，右侧四向射击按钮开火。</p>
-    <p class="help-note">清空一个房间里的所有敌人，门才会打开。找到 Boss 房打通它，
-       活门会出现，通往更深的一层。</p>
-    <button class="btn" data-act="back">返 回</button>
+    <p class="help-note" data-i18n="help.mobile">移动端：左侧虚拟摇杆移动，右侧四向射击按钮开火。</p>
+    <p class="help-note" data-i18n="help.clear">清空一个房间里的所有敌人，门才会打开。找到 Boss 房打通它，活门会出现，通往更深的一层。</p>
+    <button class="btn" data-act="back" data-i18n="help.back">返 回</button>
   </div>
 
   <!-- 死亡界面 -->
   <div id="screenDead" class="screen hidden">
-    <div class="dead-title">你 死 了</div>
+    <div class="dead-title" data-i18n="dead.title">你 死 了</div>
     <div class="tomb">
       <canvas class="portrait" width="96" height="96"></canvas>
       <div class="stats-list">
-        <div class="sl-row"><span>抵达深度</span><b data-res="depth">—</b></div>
-        <div class="sl-row"><span>击杀数</span><b data-res="kills">0</b></div>
-        <div class="sl-row"><span>拾取道具</span><b data-res="items">0</b></div>
-        <div class="sl-row"><span>存活时间</span><b data-res="time">00:00</b></div>
-        <div class="sl-row"><span>探索房间</span><b data-res="rooms">0</b></div>
+        <div class="sl-row"><span data-i18n="result.depth">抵达深度</span><b data-res="depth">—</b></div>
+        <div class="sl-row"><span data-i18n="result.kills">击杀数</span><b data-res="kills">0</b></div>
+        <div class="sl-row"><span data-i18n="result.items">拾取道具</span><b data-res="items">0</b></div>
+        <div class="sl-row"><span data-i18n="result.time">存活时间</span><b data-res="time">00:00</b></div>
+        <div class="sl-row"><span data-i18n="result.rooms">探索房间</span><b data-res="rooms">0</b></div>
       </div>
     </div>
     <div class="item-strip" data-res="itemlist"></div>
     <div class="killed-by" data-res="killer"></div>
     <div class="menu">
-      <button class="btn btn-primary" data-act="restart">再 来 一 次 (R)</button>
-      <button class="btn" data-act="title">回 到 标 题</button>
+      <button class="btn btn-primary" data-act="restart" data-i18n="dead.restart">再 来 一 次 (R)</button>
+      <button class="btn" data-act="title" data-i18n="screen.title">回 到 标 题</button>
     </div>
   </div>
 
   <!-- 通关界面 -->
   <div id="screenWin" class="screen hidden">
-    <div class="win-title">通 关</div>
-    <div class="win-sub">你爬出了地窖，抱着满怀的战利品。</div>
+    <div class="win-title" data-i18n="win.title">通 关</div>
+    <div class="win-sub" data-i18n="win.subtitle">你爬出了地窖，抱着满怀的战利品。</div>
     <div class="tomb">
       <canvas class="portrait" width="96" height="96"></canvas>
       <div class="stats-list">
-        <div class="sl-row"><span>击杀数</span><b data-res="kills">0</b></div>
-        <div class="sl-row"><span>拾取道具</span><b data-res="items">0</b></div>
-        <div class="sl-row"><span>存活时间</span><b data-res="time">00:00</b></div>
-        <div class="sl-row"><span>探索房间</span><b data-res="rooms">0</b></div>
-        <div class="sl-row"><span>受到伤害</span><b data-res="dmg">0</b></div>
+        <div class="sl-row"><span data-i18n="result.kills">击杀数</span><b data-res="kills">0</b></div>
+        <div class="sl-row"><span data-i18n="result.items">拾取道具</span><b data-res="items">0</b></div>
+        <div class="sl-row"><span data-i18n="result.time">存活时间</span><b data-res="time">00:00</b></div>
+        <div class="sl-row"><span data-i18n="result.rooms">探索房间</span><b data-res="rooms">0</b></div>
+        <div class="sl-row"><span data-i18n="result.dmg">受到伤害</span><b data-res="dmg">0</b></div>
       </div>
     </div>
     <div class="item-strip" data-res="itemlist"></div>
     <div class="menu">
-      <button class="btn btn-primary" data-act="restart">再 来 一 次</button>
-      <button class="btn" data-act="title">回 到 标 题</button>
+      <button class="btn btn-primary" data-act="restart" data-i18n="win.restart">再 来 一 次</button>
+      <button class="btn" data-act="title" data-i18n="screen.title">回 到 标 题</button>
     </div>
   </div>
 
   <!-- 暂停 -->
   <div id="screenPause" class="screen hidden">
-    <h2>暂 停</h2>
+    <h2 data-i18n="pause.title">暂 停</h2>
     <div class="menu">
-      <button class="btn btn-primary" data-act="resume">继 续</button>
-      <button class="btn" data-act="title">放 弃 本 局</button>
+      <button class="btn btn-primary" data-act="resume" data-i18n="pause.resume">继 续</button>
+      <button class="btn" data-act="title" data-i18n="pause.quit">放 弃 本 局</button>
     </div>
   </div>
 
@@ -121,12 +121,13 @@
       <button class="fb fb-right" data-dir="right">▶</button>
       <button class="fb fb-down"  data-dir="down">▼</button>
     </div>
-    <button id="tbMap" class="tinybtn">地图</button>
-    <button id="tbStats" class="tinybtn">属性</button>
+    <button id="tbMap" class="tinybtn" data-i18n="touch.map">地图</button>
+    <button id="tbStats" class="tinybtn" data-i18n="touch.stats">属性</button>
   </div>
 </div>
 
 <script src="js/util.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/palette.js"></script>
 <script src="js/art.js"></script>
 <script src="js/particles.js"></script>
