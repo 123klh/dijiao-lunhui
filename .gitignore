@@ -1,0 +1,9 @@
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+
+# Dependencies and test output
+node_modules/
+playwright-report/
+test-results/

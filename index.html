@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ISAAC LIKE · 地窖轮回</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="640" height="360"></canvas>
+
+  <!-- 拾取道具横幅 -->
+  <div id="pickupBanner" class="banner hidden">
+    <div class="banner-name"></div>
+    <div class="banner-desc"></div>
+  </div>
+
+  <!-- 属性面板 -->
+  <div id="statsPanel" class="stats-panel hidden">
+    <div class="sp-title">属 性</div>
+    <div class="sp-row"><span>速度</span><b data-stat="speed">1.00</b></div>
+    <div class="sp-row"><span>射速</span><b data-stat="tears">2.73</b></div>
+    <div class="sp-row"><span>攻击</span><b data-stat="damage">3.50</b></div>
+    <div class="sp-row"><span>射程</span><b data-stat="range">6.50</b></div>
+    <div class="sp-row"><span>弹速</span><b data-stat="shotSpeed">1.00</b></div>
+    <div class="sp-row"><span>幸运</span><b data-stat="luck">0</b></div>
+    <div class="sp-items"></div>
+  </div>
+
+  <!-- 开始界面 -->
+  <div id="screenTitle" class="screen">
+    <div class="logo">
+      <span class="logo-l1">地 窖</span>
+      <span class="logo-l2">轮 回</span>
+      <span class="logo-sub">— an isaac-like roguelike —</span>
+    </div>
+    <div class="menu">
+      <button class="btn btn-primary" data-act="start">开 始 下 降</button>
+      <button class="btn" data-act="help">操 作 说 明</button>
+    </div>
+    <div class="hint">纯代码绘制 · Canvas 2D · 无外部素材</div>
+  </div>
+
+  <!-- 操作说明 -->
+  <div id="screenHelp" class="screen hidden">
+    <h2>操 作 说 明</h2>
+    <div class="help-grid">
+      <div class="hk">W A S D</div><div class="hv">移动</div>
+      <div class="hk">↑ ↓ ← →</div><div class="hv">向四个方向射出眼泪</div>
+      <div class="hk">E</div><div class="hv">使用 / 与基座交互</div>
+      <div class="hk">TAB</div><div class="hv">查看属性面板</div>
+      <div class="hk">M</div><div class="hv">开关地图</div>
+      <div class="hk">P / ESC</div><div class="hv">暂停</div>
+      <div class="hk">R</div><div class="hv">死亡后重开</div>
+    </div>
+    <p class="help-note">移动端：左侧虚拟摇杆移动，右侧四向射击按钮开火。</p>
+    <p class="help-note">清空一个房间里的所有敌人，门才会打开。找到 Boss 房打通它，
+       活门会出现，通往更深的一层。</p>
+    <button class="btn" data-act="back">返 回</button>
+  </div>
+
+  <!-- 死亡界面 -->
+  <div id="screenDead" class="screen hidden">
+    <div class="dead-title">你 死 了</div>
+    <div class="tomb">
+      <canvas class="portrait" width="96" height="96"></canvas>
+      <div class="stats-list">
+        <div class="sl-row"><span>抵达深度</span><b data-res="depth">—</b></div>
+        <div class="sl-row"><span>击杀数</span><b data-res="kills">0</b></div>
+        <div class="sl-row"><span>拾取道具</span><b data-res="items">0</b></div>
+        <div class="sl-row"><span>存活时间</span><b data-res="time">00:00</b></div>
+        <div class="sl-row"><span>探索房间</span><b data-res="rooms">0</b></div>
+      </div>
+    </div>
+    <div class="item-strip" data-res="itemlist"></div>
+    <div class="killed-by" data-res="killer"></div>
+    <div class="menu">
+      <button class="btn btn-primary" data-act="restart">再 来 一 次 (R)</button>
+      <button class="btn" data-act="title">回 到 标 题</button>
+    </div>
+  </div>
+
+  <!-- 通关界面 -->
+  <div id="screenWin" class="screen hidden">
+    <div class="win-title">通 关</div>
+    <div class="win-sub">你爬出了地窖，抱着满怀的战利品。</div>
+    <div class="tomb">
+      <canvas class="portrait" width="96" height="96"></canvas>
+      <div class="stats-list">
+        <div class="sl-row"><span>击杀数</span><b data-res="kills">0</b></div>
+        <div class="sl-row"><span>拾取道具</span><b data-res="items">0</b></div>
+        <div class="sl-row"><span>存活时间</span><b data-res="time">00:00</b></div>
+        <div class="sl-row"><span>探索房间</span><b data-res="rooms">0</b></div>
+        <div class="sl-row"><span>受到伤害</span><b data-res="dmg">0</b></div>
+      </div>
+    </div>
+    <div class="item-strip" data-res="itemlist"></div>
+    <div class="menu">
+      <button class="btn btn-primary" data-act="restart">再 来 一 次</button>
+      <button class="btn" data-act="title">回 到 标 题</button>
+    </div>
+  </div>
+
+  <!-- 暂停 -->
+  <div id="screenPause" class="screen hidden">
+    <h2>暂 停</h2>
+    <div class="menu">
+      <button class="btn btn-primary" data-act="resume">继 续</button>
+      <button class="btn" data-act="title">放 弃 本 局</button>
+    </div>
+  </div>
+
+  <!-- 移动端触控 -->
+  <div id="touch" class="hidden">
+    <div id="stick" class="stick"><div class="stick-knob"></div></div>
+    <div id="firepad" class="firepad">
+      <button class="fb fb-up"    data-dir="up">▲</button>
+      <button class="fb fb-left"  data-dir="left">◀</button>
+      <button class="fb fb-right" data-dir="right">▶</button>
+      <button class="fb fb-down"  data-dir="down">▼</button>
+    </div>
+    <button id="tbMap" class="tinybtn">地图</button>
+    <button id="tbStats" class="tinybtn">属性</button>
+  </div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/art.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/items.js"></script>
+<script src="js/tear.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/pickups.js"></script>
+<script src="js/room.js"></script>
+<script src="js/floor.js"></script>
+<script src="js/player.js"></script>
+<script src="js/input.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
