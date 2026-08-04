@@ -38,6 +38,28 @@ html, body {
   box-shadow: 0 0 0 2px #000, 0 6px 40px rgba(0,0,0,.9);
 }
 
+.language-toggle {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, calc(env(safe-area-inset-right) + 110px));
+  z-index: 80;
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  color: #f2dfb8;
+  background: rgba(28,20,14,.9);
+  border: 2px solid #6b533a;
+  border-radius: 5px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.55);
+  cursor: pointer;
+}
+.language-toggle:hover { filter: brightness(1.2); }
+.language-toggle:active { transform: translateY(1px); }
+
 /* ============================ 覆盖层通用 ============================ */
 .screen {
   position:absolute; inset:0; z-index:40;
@@ -256,6 +278,7 @@ h2 {
 <body>
 <div id="stage">
   <canvas id="game" width="640" height="360"></canvas>
+  <button id="languageToggle" class="language-toggle" type="button" aria-label="切换到英文">EN</button>
 
   <!-- 拾取道具横幅 -->
   <div id="pickupBanner" class="banner hidden">
@@ -265,96 +288,95 @@ h2 {
 
   <!-- 属性面板 -->
   <div id="statsPanel" class="stats-panel hidden">
-    <div class="sp-title">属 性</div>
-    <div class="sp-row"><span>速度</span><b data-stat="speed">1.00</b></div>
-    <div class="sp-row"><span>射速</span><b data-stat="tears">2.73</b></div>
-    <div class="sp-row"><span>攻击</span><b data-stat="damage">3.50</b></div>
-    <div class="sp-row"><span>射程</span><b data-stat="range">6.50</b></div>
-    <div class="sp-row"><span>弹速</span><b data-stat="shotSpeed">1.00</b></div>
-    <div class="sp-row"><span>幸运</span><b data-stat="luck">0</b></div>
+    <div class="sp-title" data-i18n="stats.title">属 性</div>
+    <div class="sp-row"><span data-i18n="stat.speed">速度</span><b data-stat="speed">1.00</b></div>
+    <div class="sp-row"><span data-i18n="stat.tears">射速</span><b data-stat="tears">2.73</b></div>
+    <div class="sp-row"><span data-i18n="stat.damage">攻击</span><b data-stat="damage">3.50</b></div>
+    <div class="sp-row"><span data-i18n="stat.range">射程</span><b data-stat="range">6.50</b></div>
+    <div class="sp-row"><span data-i18n="stat.shotSpeed">弹速</span><b data-stat="shotSpeed">1.00</b></div>
+    <div class="sp-row"><span data-i18n="stat.luck">幸运</span><b data-stat="luck">0</b></div>
     <div class="sp-items"></div>
   </div>
 
   <!-- 开始界面 -->
   <div id="screenTitle" class="screen">
     <div class="logo">
-      <span class="logo-l1">地 窖</span>
-      <span class="logo-l2">轮 回</span>
-      <span class="logo-sub">— an isaac-like roguelike —</span>
+      <span class="logo-l1" data-i18n="logo.line1">地 窖</span>
+      <span class="logo-l2" data-i18n="logo.line2">轮 回</span>
+      <span class="logo-sub" data-i18n="logo.sub">— an original roguelike —</span>
     </div>
     <div class="menu">
-      <button class="btn btn-primary" data-act="start">开 始 下 降</button>
-      <button class="btn" data-act="help">操 作 说 明</button>
+      <button class="btn btn-primary" data-act="start" data-i18n="title.start">开 始 下 降</button>
+      <button class="btn" data-act="help" data-i18n="title.help">操 作 说 明</button>
     </div>
-    <div class="hint">纯代码绘制 · Canvas 2D · 无外部素材</div>
+    <div class="hint" data-i18n="title.hint">纯代码绘制 · Canvas 2D · 无外部素材</div>
   </div>
 
   <!-- 操作说明 -->
   <div id="screenHelp" class="screen hidden">
-    <h2>操 作 说 明</h2>
+    <h2 data-i18n="help.title">操 作 说 明</h2>
     <div class="help-grid">
-      <div class="hk">W A S D</div><div class="hv">移动</div>
-      <div class="hk">↑ ↓ ← →</div><div class="hv">向四个方向射出眼泪</div>
-      <div class="hk">E</div><div class="hv">使用 / 与基座交互</div>
-      <div class="hk">TAB</div><div class="hv">查看属性面板</div>
-      <div class="hk">M</div><div class="hv">开关地图</div>
-      <div class="hk">P / ESC</div><div class="hv">暂停</div>
-      <div class="hk">R</div><div class="hv">死亡后重开</div>
+      <div class="hk">W A S D</div><div class="hv" data-i18n="help.move">移动</div>
+      <div class="hk">↑ ↓ ← →</div><div class="hv" data-i18n="help.shoot">向四个方向射出眼泪</div>
+      <div class="hk">E</div><div class="hv" data-i18n="help.use">使用 / 与基座交互</div>
+      <div class="hk">TAB</div><div class="hv" data-i18n="help.stats">查看属性面板</div>
+      <div class="hk">M</div><div class="hv" data-i18n="help.map">开关地图</div>
+      <div class="hk">P / ESC</div><div class="hv" data-i18n="help.pause">暂停</div>
+      <div class="hk">R</div><div class="hv" data-i18n="help.restart">死亡后重开</div>
     </div>
-    <p class="help-note">移动端：左侧虚拟摇杆移动，右侧四向射击按钮开火。</p>
-    <p class="help-note">清空一个房间里的所有敌人，门才会打开。找到 Boss 房打通它，
-       活门会出现，通往更深的一层。</p>
-    <button class="btn" data-act="back">返 回</button>
+    <p class="help-note" data-i18n="help.mobile">移动端：左侧虚拟摇杆移动，右侧四向射击按钮开火。</p>
+    <p class="help-note" data-i18n="help.clear">清空一个房间里的所有敌人，门才会打开。找到 Boss 房打通它，活门会出现，通往更深的一层。</p>
+    <button class="btn" data-act="back" data-i18n="help.back">返 回</button>
   </div>
 
   <!-- 死亡界面 -->
   <div id="screenDead" class="screen hidden">
-    <div class="dead-title">你 死 了</div>
+    <div class="dead-title" data-i18n="dead.title">你 死 了</div>
     <div class="tomb">
       <canvas class="portrait" width="96" height="96"></canvas>
       <div class="stats-list">
-        <div class="sl-row"><span>抵达深度</span><b data-res="depth">—</b></div>
-        <div class="sl-row"><span>击杀数</span><b data-res="kills">0</b></div>
-        <div class="sl-row"><span>拾取道具</span><b data-res="items">0</b></div>
-        <div class="sl-row"><span>存活时间</span><b data-res="time">00:00</b></div>
-        <div class="sl-row"><span>探索房间</span><b data-res="rooms">0</b></div>
+        <div class="sl-row"><span data-i18n="result.depth">抵达深度</span><b data-res="depth">—</b></div>
+        <div class="sl-row"><span data-i18n="result.kills">击杀数</span><b data-res="kills">0</b></div>
+        <div class="sl-row"><span data-i18n="result.items">拾取道具</span><b data-res="items">0</b></div>
+        <div class="sl-row"><span data-i18n="result.time">存活时间</span><b data-res="time">00:00</b></div>
+        <div class="sl-row"><span data-i18n="result.rooms">探索房间</span><b data-res="rooms">0</b></div>
       </div>
     </div>
     <div class="item-strip" data-res="itemlist"></div>
     <div class="killed-by" data-res="killer"></div>
     <div class="menu">
-      <button class="btn btn-primary" data-act="restart">再 来 一 次 (R)</button>
-      <button class="btn" data-act="title">回 到 标 题</button>
+      <button class="btn btn-primary" data-act="restart" data-i18n="dead.restart">再 来 一 次 (R)</button>
+      <button class="btn" data-act="title" data-i18n="screen.title">回 到 标 题</button>
     </div>
   </div>
 
   <!-- 通关界面 -->
   <div id="screenWin" class="screen hidden">
-    <div class="win-title">通 关</div>
-    <div class="win-sub">你爬出了地窖，抱着满怀的战利品。</div>
+    <div class="win-title" data-i18n="win.title">通 关</div>
+    <div class="win-sub" data-i18n="win.subtitle">你爬出了地窖，抱着满怀的战利品。</div>
     <div class="tomb">
       <canvas class="portrait" width="96" height="96"></canvas>
       <div class="stats-list">
-        <div class="sl-row"><span>击杀数</span><b data-res="kills">0</b></div>
-        <div class="sl-row"><span>拾取道具</span><b data-res="items">0</b></div>
-        <div class="sl-row"><span>存活时间</span><b data-res="time">00:00</b></div>
-        <div class="sl-row"><span>探索房间</span><b data-res="rooms">0</b></div>
-        <div class="sl-row"><span>受到伤害</span><b data-res="dmg">0</b></div>
+        <div class="sl-row"><span data-i18n="result.kills">击杀数</span><b data-res="kills">0</b></div>
+        <div class="sl-row"><span data-i18n="result.items">拾取道具</span><b data-res="items">0</b></div>
+        <div class="sl-row"><span data-i18n="result.time">存活时间</span><b data-res="time">00:00</b></div>
+        <div class="sl-row"><span data-i18n="result.rooms">探索房间</span><b data-res="rooms">0</b></div>
+        <div class="sl-row"><span data-i18n="result.dmg">受到伤害</span><b data-res="dmg">0</b></div>
       </div>
     </div>
     <div class="item-strip" data-res="itemlist"></div>
     <div class="menu">
-      <button class="btn btn-primary" data-act="restart">再 来 一 次</button>
-      <button class="btn" data-act="title">回 到 标 题</button>
+      <button class="btn btn-primary" data-act="restart" data-i18n="win.restart">再 来 一 次</button>
+      <button class="btn" data-act="title" data-i18n="screen.title">回 到 标 题</button>
     </div>
   </div>
 
   <!-- 暂停 -->
   <div id="screenPause" class="screen hidden">
-    <h2>暂 停</h2>
+    <h2 data-i18n="pause.title">暂 停</h2>
     <div class="menu">
-      <button class="btn btn-primary" data-act="resume">继 续</button>
-      <button class="btn" data-act="title">放 弃 本 局</button>
+      <button class="btn btn-primary" data-act="resume" data-i18n="pause.resume">继 续</button>
+      <button class="btn" data-act="title" data-i18n="pause.quit">放 弃 本 局</button>
     </div>
   </div>
 
@@ -367,8 +389,8 @@ h2 {
       <button class="fb fb-right" data-dir="right">▶</button>
       <button class="fb fb-down"  data-dir="down">▼</button>
     </div>
-    <button id="tbMap" class="tinybtn">地图</button>
-    <button id="tbStats" class="tinybtn">属性</button>
+    <button id="tbMap" class="tinybtn" data-i18n="touch.map">地图</button>
+    <button id="tbStats" class="tinybtn" data-i18n="touch.stats">属性</button>
   </div>
 </div>
 
@@ -494,6 +516,201 @@ h2 {
     fmt1, fmt2, mmss, makeCanvas,
     DIRS, DIR_LIST, OPPOSITE,
   };
+})();
+
+/* ===== js/i18n.js ===== */
+(function () {
+  'use strict';
+
+  const TEXT = {
+    zh: {
+      'meta.title': 'ISAAC LIKE · 地窖轮回',
+      'language.aria': '切换到英文',
+      'logo.line1': '地 窖',
+      'logo.line2': '轮 回',
+      'logo.sub': '— an original roguelike —',
+      'stats.title': '属 性',
+      'stat.speed': '速度',
+      'stat.tears': '射速',
+      'stat.damage': '攻击',
+      'stat.range': '射程',
+      'stat.shotSpeed': '弹速',
+      'stat.luck': '幸运',
+      'title.start': '开 始 下 降',
+      'title.help': '操 作 说 明',
+      'title.hint': '纯代码绘制 · Canvas 2D · 无外部素材',
+      'help.title': '操 作 说 明',
+      'help.move': '移动',
+      'help.shoot': '向四个方向射出眼泪',
+      'help.use': '使用 / 与基座交互',
+      'help.stats': '查看属性面板',
+      'help.map': '开关地图',
+      'help.pause': '暂停',
+      'help.restart': '死亡后重开',
+      'help.mobile': '移动端：左侧虚拟摇杆移动，右侧四向射击按钮开火。',
+      'help.clear': '清空一个房间里的所有敌人，门才会打开。找到 Boss 房打通它，活门会出现，通往更深的一层。',
+      'help.back': '返 回',
+      'dead.title': '你 死 了',
+      'result.depth': '抵达深度',
+      'result.kills': '击杀数',
+      'result.items': '拾取道具',
+      'result.time': '存活时间',
+      'result.rooms': '探索房间',
+      'result.dmg': '受到伤害',
+      'dead.restart': '再 来 一 次 (R)',
+      'screen.title': '回 到 标 题',
+      'win.title': '通 关',
+      'win.subtitle': '你爬出了地窖，抱着满怀的战利品。',
+      'win.restart': '再 来 一 次',
+      'pause.title': '暂 停',
+      'pause.resume': '继 续',
+      'pause.quit': '放 弃 本 局',
+      'touch.map': '地图',
+      'touch.stats': '属性',
+      'hud.rooms': '房间',
+      'hud.floor': '层',
+      'hud.bossDown': 'B O S S   已 倒 下',
+      'hud.descend': '踏入活板门，继续下降',
+      'hud.roomLocked': '房 间 未 清 空',
+      'no.items': '尚无道具',
+      'no.items.collected': '这一趟什么也没捡到',
+      'killed.by': '被「{name}」终结',
+    },
+    en: {
+      'meta.title': 'DUNGEON LOOP · Isaac-like Roguelike',
+      'language.aria': '切换到中文',
+      'logo.line1': 'D U N G E O N',
+      'logo.line2': 'L O O P',
+      'logo.sub': '— an original roguelike —',
+      'stats.title': 'S T A T S',
+      'stat.speed': 'SPEED',
+      'stat.tears': 'FIRE RATE',
+      'stat.damage': 'DAMAGE',
+      'stat.range': 'RANGE',
+      'stat.shotSpeed': 'SHOT SPEED',
+      'stat.luck': 'LUCK',
+      'title.start': 'B E G I N   D E S C E N T',
+      'title.help': 'C O N T R O L S',
+      'title.hint': 'CODE-DRAWN · CANVAS 2D · NO EXTERNAL ASSETS',
+      'help.title': 'C O N T R O L S',
+      'help.move': 'Move',
+      'help.shoot': 'Fire tears in four directions',
+      'help.use': 'Use / interact with pedestals',
+      'help.stats': 'Open stats panel',
+      'help.map': 'Toggle map',
+      'help.pause': 'Pause',
+      'help.restart': 'Restart after death',
+      'help.mobile': 'Mobile: move with the left stick and fire with the four right-side buttons.',
+      'help.clear': 'Clear every enemy in a room to open its doors. Beat the Boss room to reveal a trapdoor to the next floor.',
+      'help.back': 'B A C K',
+      'dead.title': 'Y O U   D I E D',
+      'result.depth': 'DEPTH REACHED',
+      'result.kills': 'KILLS',
+      'result.items': 'ITEMS FOUND',
+      'result.time': 'SURVIVAL TIME',
+      'result.rooms': 'ROOMS EXPLORED',
+      'result.dmg': 'DAMAGE TAKEN',
+      'dead.restart': 'T R Y   A G A I N (R)',
+      'screen.title': 'B A C K   T O   T I T L E',
+      'win.title': 'V I C T O R Y',
+      'win.subtitle': 'You escaped the dungeon with an armful of loot.',
+      'win.restart': 'T R Y   A G A I N',
+      'pause.title': 'P A U S E D',
+      'pause.resume': 'R E S U M E',
+      'pause.quit': 'A B A N D O N   R U N',
+      'touch.map': 'MAP',
+      'touch.stats': 'STATS',
+      'hud.rooms': 'ROOMS',
+      'hud.floor': 'FLOOR',
+      'hud.bossDown': 'B O S S   D E F E A T E D',
+      'hud.descend': 'ENTER THE TRAPDOOR TO DESCEND',
+      'hud.roomLocked': 'R O O M   N O T   C L E A R E D',
+      'no.items': 'NO ITEMS',
+      'no.items.collected': 'NOTHING FOUND THIS RUN',
+      'killed.by': 'ENDED BY "{name}"',
+    },
+  };
+
+  const VALUE_EN = {
+    '悲伤洋葱': 'Sad Onion', '内心之眼': 'Inner Eye', '变异蜘蛛': 'Mutant Spider',
+    '硫磺火': 'Brimstone', '科技': 'Technology', '弯勺者': 'Spoon Bender',
+    '丘比特之箭': "Cupid's Arrow", '我的倒影': 'My Reflection', '波利菲莫斯': 'Polyphemus',
+    '吐根糖浆': 'Ipecac', '洛基之角': "Loki's Horns", '妈妈的眼睛': "Mom's Eye",
+    '蟋蟀头': "Cricket's Head", '殉道者之血': "Blood of the Martyr", '五芒星': 'Pentagram',
+    '第一名': 'The Number One', '魔法蘑菇': 'Magic Mushroom', '速度球': 'Speed Ball',
+    '九尾鞭': 'Cat-O-Nine-Tails', '午餐': 'Lunch', '光环': 'The Halo', '圣饼': 'The Wafer',
+    '超凡': 'Transcendence', '死猫': 'Dead Cat', '圣心': 'Sacred Heart', '罗盘': 'Compass',
+    '血之欲': 'Bloody Lust', '严厉的爱': 'Tough Love',
+    '射速 +0.6': 'Fire rate +0.6', '三向散射，射速 -0.4': 'Triple shot, fire rate -0.4',
+    '四向散射，伤害 ×0.6': 'Quad shot, damage ×0.6', '蓄力后发射血腥激光': 'Charge and fire a bloody laser',
+    '眼泪变成穿透激光': 'Tears become piercing lasers', '眼泪自动追踪敌人': 'Tears home in on enemies',
+    '眼泪可穿透敌人': 'Tears pierce enemies', '眼泪会弹墙回旋': 'Tears bounce off walls',
+    '巨型眼泪，伤害 ×2.5，射速大降': 'Giant tears, damage ×2.5, much slower fire rate',
+    '发射抛物爆炸弹': 'Fire arcing explosive shots', '十字四向齐射': 'Cross-shaped four-way shot',
+    '背后同时开火，运气 +1': 'Fire backward too, luck +1', '伤害 ×1.5': 'Damage ×1.5',
+    '伤害 +1': 'Damage +1', '伤害 +1.5': 'Damage +1.5', '射速 +1.4，射程 -3': 'Fire rate +1.4, range -3',
+    '全属性提升，体型变大': 'All stats up, larger body', '移速 +0.3，弹速 +0.3': 'Move speed +0.3, shot speed +0.3',
+    '伤害 +1，移速 +0.2': 'Damage +1, move speed +0.2', '红心容器 +1': 'Red heart container +1',
+    '全属性小幅提升，红心 +1': 'All stats slightly up, red heart +1', '所受伤害减半': 'Take half damage',
+    '获得飞行能力，无视障碍': 'Gain flight, ignore obstacles', '红心上限归 1，但多 3 条命': 'Heart cap becomes 1, gain 3 lives',
+    '伤害 ×2.3 并追踪，红心 +1': 'Damage ×2.3 and homing, red heart +1', '地图上显示 Boss 与商店': 'Reveal Boss and shop on map',
+    '本层每次受伤，伤害 +0.8': 'Each hit this floor grants damage +0.8', '有几率射出高伤牙齿': 'Chance to fire high-damage teeth',
+    '咬人怪': 'Gaper', '苍蝇': 'Fly', '蜘蛛': 'Spider', '大肚怪': 'Mulligan', '屁弹怪': 'Pooter',
+    '吐口水的头': 'Horf', '龟缩怪': 'Host', '冲锋牛': 'Charger', '爆炸苍蝇': 'Boom Fly',
+    '巨口怪': 'Monstro', '苍蝇公爵': 'Duke of Flies', '小格蒂': 'Gurdy Jr.', '妈妈的心': "Mom's Heart",
+    '地 窖': 'BASEMENT', '地窖 I': 'BASEMENT I', '地窖 II': 'BASEMENT II', '洞穴': 'CAVES', '深渊': 'DEPTHS', '子宫': 'WOMB',
+    '魂': 'SOUL', '钥匙': 'KEY', '炸弹': 'BOMB', '钱不够': 'NOT ENOUGH COINS', '需要钥匙': 'NEED A KEY', '伤害+': 'DAMAGE+',
+  };
+
+  let lang = 'zh';
+  try {
+    if (localStorage.getItem('dijiao-language') === 'en') lang = 'en';
+  } catch (_) { /* storage may be disabled for file:// pages */ }
+
+  function text(key) {
+    return TEXT[lang][key] || TEXT.zh[key] || key;
+  }
+
+  function value(source) {
+    return lang === 'en' ? (VALUE_EN[source] || source) : source;
+  }
+
+  function format(key, vars) {
+    return text(key).replace(/\{(\w+)\}/g, (_, name) => vars[name] == null ? '' : vars[name]);
+  }
+
+  function apply() {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.title = text('meta.title');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = text(el.dataset.i18n); });
+    const toggle = document.getElementById('languageToggle');
+    if (toggle) {
+      toggle.textContent = lang === 'zh' ? 'EN' : '中';
+      toggle.setAttribute('aria-label', text('language.aria'));
+      toggle.title = text('language.aria');
+    }
+    window.dispatchEvent(new Event('languagechange'));
+  }
+
+  function setLanguage(next) {
+    lang = next === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem('dijiao-language', lang); } catch (_) { /* best effort */ }
+    apply();
+  }
+
+  window.I18n = {
+    text, value, format, apply, setLanguage,
+    toggle() { setLanguage(lang === 'zh' ? 'en' : 'zh'); },
+    get language() { return lang; },
+  };
+
+  const bind = () => {
+    const toggle = document.getElementById('languageToggle');
+    if (toggle) toggle.addEventListener('click', () => window.I18n.toggle());
+    apply();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
 })();
 
 /* ===== js/palette.js ===== */
@@ -2939,7 +3156,7 @@ h2 {
    ===================================================================== */
 (function () {
   'use strict';
-  const P = window.PAL, A = window.Art, It = window.Items;
+  const P = window.PAL, A = window.Art, It = window.Items, L = window.I18n;
   const E = A.ell, B = A.blob;
 
   /* ---------------------- 掉落物 ---------------------- */
@@ -2979,13 +3196,13 @@ h2 {
           if (p.hearts >= p.maxHearts * 2) return false;
           p.heal(1); Sfx.heal(); g.fx.float(this.x, this.y - 8, '+½', P.heartHi); return true;
         case 'soul':
-          p.soul += 2; Sfx.heal(); g.fx.float(this.x, this.y - 8, '+魂', P.soulHi); return true;
+          p.soul += 2; Sfx.heal(); g.fx.float(this.x, this.y - 8, '+' + L.value('魂'), P.soulHi); return true;
         case 'coin':
           p.coins++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, '¢', P.goldHi); return true;
         case 'key':
-          p.keys++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, '钥匙', P.goldHi); return true;
+          p.keys++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, L.value('钥匙'), P.goldHi); return true;
         case 'bomb':
-          p.bombs++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, '炸弹', P.uiWarm); return true;
+          p.bombs++; Sfx.pickup(); g.fx.float(this.x, this.y - 8, L.value('炸弹'), P.uiWarm); return true;
       }
       return false;
     }
@@ -3056,7 +3273,7 @@ h2 {
       if (near && U.dist(this.x, this.y, g.player.x, g.player.y) < 13) {
         if (this.price > 0) {
           if (g.player.coins >= this.price) { g.player.coins -= this.price; this.grab(g); }
-          else if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, '钱不够', P.gold); Sfx.ui(); }
+          else if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, L.value('钱不够'), P.gold); Sfx.ui(); }
         } else this.grab(g);
       } else this.warned = false;
     }
@@ -3100,7 +3317,7 @@ h2 {
       if (this.prompt > .1) {
         g.save(); g.globalAlpha = this.prompt;
         g.fillStyle = P.uiWarm; g.font = '7px monospace'; g.textAlign = 'center';
-        g.fillText(this.item.name, this.x, this.y - 28);
+        g.fillText(L.value(this.item.name), this.x, this.y - 28);
         g.restore();
       }
     }
@@ -3125,7 +3342,7 @@ h2 {
       this.prompt = U.approach(this.prompt, d < 24 ? 1 : 0, dt * 6);
       if (d < 15) {
         if (this.locked && g.player.keys <= 0) {
-          if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, '需要钥匙', P.gold); Sfx.ui(); }
+          if (!this.warned) { this.warned = true; g.fx.float(this.x, this.y - 14, L.value('需要钥匙'), P.gold); Sfx.ui(); }
           return;
         }
         if (this.locked) g.player.keys--;
@@ -4351,7 +4568,7 @@ h2 {
       this.iframe = 1.05;
       this.flash = .3;
       this.hurtCount++;
-      if (this.fl.lust) { this.st.damage += .8; g.fx.float(this.x, this.y - 20, '伤害+', P.bloodHi); }
+      if (this.fl.lust) { this.st.damage += .8; g.fx.float(this.x, this.y - 20, window.I18n.value('伤害+'), P.bloodHi); }
       if (ang != null) {
         this.vx += Math.cos(ang) * 132;
         this.vy += Math.sin(ang) * 132;
@@ -4747,7 +4964,7 @@ h2 {
    ===================================================================== */
 (function () {
   'use strict';
-  const P = window.PAL, A = window.Art, It = window.Items;
+  const P = window.PAL, A = window.Art, It = window.Items, L = window.I18n;
   const E = A.ell, B = A.blob;
 
   /* --------------------- DOM 引用 --------------------- */
@@ -4863,7 +5080,7 @@ h2 {
       g.strokeStyle = P.ink2; g.lineWidth = 2;
       g.strokeRect(x0 - 14, y0 - 24, gw + 28, gh + 38);
       g.fillStyle = P.uiWarm; g.font = '9px monospace'; g.textAlign = 'center';
-      g.fillText(fl.name + '  ·  ' + fl.count() + ' 房间', x0 + gw / 2, y0 - 10);
+      g.fillText(L.value(fl.name) + '  ·  ' + fl.count() + ' ' + L.text('hud.rooms'), x0 + gw / 2, y0 - 10);
     } else {
       g.globalAlpha = .78;
       g.fillStyle = 'rgba(8,6,5,.6)';
@@ -4948,7 +5165,7 @@ h2 {
     g.strokeStyle = P.ink; g.lineWidth = 1.4;
     g.strokeRect(x - .5, y - .5, w + 1, h + 1);
     g.fillStyle = P.uiWarm; g.font = '7px monospace'; g.textAlign = 'center';
-    g.fillText(boss.title || boss.name, 320, y - 5);
+    g.fillText(L.value(boss.title || boss.name), 320, y - 5);
     g.restore();
   }
 
@@ -4961,10 +5178,13 @@ h2 {
     g.textAlign = 'center';
     g.fillStyle = P.uiWarm;
     g.font = 'bold 16px monospace';
-    g.fillText(S.labelName || game.floor.name, 320, 176);
+    g.fillText(L.value(S.labelName || game.floor.name), 320, 176);
     g.font = '8px monospace';
     g.globalAlpha *= .8;
-    g.fillText('第 ' + (game.floorIndex + 1) + ' 层 · ' + game.floor.count() + ' 个房间', 320, 190);
+    const floorText = L.language === 'en'
+      ? L.text('hud.floor') + ' ' + (game.floorIndex + 1) + ' · ' + game.floor.count() + ' ' + L.text('hud.rooms')
+      : '第 ' + (game.floorIndex + 1) + ' 层 · ' + game.floor.count() + ' 个房间';
+    g.fillText(floorText, 320, 190);
     g.restore();
   }
 
@@ -4981,7 +5201,7 @@ h2 {
     g.textAlign = 'center';
     g.fillStyle = P.bloodHi;
     g.font = 'bold 15px monospace';
-    g.fillText(S.bossName, 320, 170);
+    g.fillText(L.value(S.bossName), 320, 170);
     g.fillStyle = P.uiWarm;
     g.font = '7px monospace';
     g.globalAlpha *= .7;
@@ -4998,11 +5218,11 @@ h2 {
     g.textAlign = 'center';
     g.fillStyle = P.goldHi;
     g.font = 'bold 11px monospace';
-    g.fillText('B O S S   已 倒 下', 320, 132);
+    g.fillText(L.text('hud.bossDown'), 320, 132);
     g.font = '7px monospace';
     g.globalAlpha *= .8;
     g.fillStyle = P.uiWarm;
-    g.fillText('踏入活板门，继续下降', 320, 144);
+    g.fillText(L.text('hud.descend'), 320, 144);
     g.restore();
   }
 
@@ -5036,7 +5256,7 @@ h2 {
       g.save();
       g.globalAlpha = U.clamp(S.hintT, 0, 1) * .9;
       g.fillStyle = P.uiWarm; g.font = '8px monospace'; g.textAlign = 'center';
-      g.fillText(S.hintText, 320, 44);
+      g.fillText(L.value(S.hintText), 320, 44);
       g.restore();
     }
     // 房间未清空时，门口画一个"锁着"的暗示
@@ -5046,7 +5266,7 @@ h2 {
       g.globalAlpha = .5 + Math.sin(r.t * 4) * .12;
       g.fillStyle = P.bloodHi;
       g.font = '7px monospace'; g.textAlign = 'center';
-      g.fillText('房 间 未 清 空', 320, 344);
+      g.fillText(L.text('hud.roomLocked'), 320, 344);
       g.restore();
     }
   }
@@ -5062,16 +5282,16 @@ h2 {
     set('shotSpeed', U.fmt2(st.shotSpeed));
     set('luck', (st.luck > 0 ? '+' : '') + st.luck);
     if (dom.spItems) {
-      if (!p.items.length) dom.spItems.textContent = '尚无道具';
-      else dom.spItems.textContent = p.items.map(i => i.name).join(' · ');
+      if (!p.items.length) dom.spItems.textContent = L.text('no.items');
+      else dom.spItems.textContent = p.items.map(i => L.value(i.name)).join(' · ');
     }
   }
 
   /* --------------------- 事件型 UI --------------------- */
   function pickupBanner(item) {
     if (!dom.banner) return;
-    dom.bannerName.textContent = item.name;
-    dom.bannerDesc.textContent = item.desc;
+    dom.bannerName.textContent = L.value(item.name);
+    dom.bannerDesc.textContent = L.value(item.desc);
     dom.banner.classList.remove('hidden');
     S.bannerT = 2.6;
   }
@@ -5086,6 +5306,17 @@ h2 {
   function bossIntro(boss) { S.bossName = boss.title || boss.name; S.bossT = 1.5; }
   function bossDown() { S.clearT = 1.8; }
   function hint(text) { S.hintText = text; S.hintT = 1.6; }
+
+  window.addEventListener('languagechange', () => {
+    const game = window.__game && window.__game._g;
+    if (!game || !game.player) return;
+    syncStats(game.player);
+    if (S.bannerT > 0 && game.lastPicked) {
+      dom.bannerName.textContent = L.value(game.lastPicked.name);
+      dom.bannerDesc.textContent = L.value(game.lastPicked.desc);
+    }
+    if (game.state === 'dead' || game.state === 'win') fillResults(game.state, game);
+  });
 
   /** 每帧推进 HUD 自己的计时器 */
   function tick(dt) {
@@ -5108,7 +5339,7 @@ h2 {
       const el = root.querySelector(`b[data-res="${k}"]`);
       if (el) el.textContent = v;
     };
-    set('depth', game.floor ? game.floor.name : '—');
+    set('depth', game.floor ? L.value(game.floor.name) : '—');
     set('kills', p.kills);
     set('items', p.items.length);
     set('time', U.mmss(game.time));
@@ -5122,13 +5353,13 @@ h2 {
       if (!p.items.length) {
         const em = document.createElement('span');
         em.className = 'strip-empty';
-        em.textContent = '这一趟什么也没捡到';
+        em.textContent = L.text('no.items.collected');
         strip.appendChild(em);
       } else {
         p.items.forEach(it => {
           const c = document.createElement('canvas');
           c.width = 26; c.height = 26;
-          c.title = it.name + ' — ' + it.desc;
+          c.title = L.value(it.name) + ' — ' + L.value(it.desc);
           const cg = c.getContext('2d');
           cg.imageSmoothingEnabled = false;
           cg.save(); cg.translate(13, 13); cg.scale(1.15, 1.15);
@@ -5138,7 +5369,7 @@ h2 {
       }
     }
     const killer = root.querySelector('[data-res="killer"]');
-    if (killer) killer.textContent = game.killer ? '被「' + game.killer + '」终结' : '';
+    if (killer) killer.textContent = game.killer ? L.format('killed.by', { name: L.value(game.killer) }) : '';
 
     drawPortrait(root.querySelector('canvas.portrait'), game, kind !== 'win');
   }
